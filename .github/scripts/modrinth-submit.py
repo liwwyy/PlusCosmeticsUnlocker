@@ -47,5 +47,7 @@ call('PATCH', f'/v3/project/{project}/disclosures', json={'set':[
 with open('src/main/resources/assets/cosmeticsunlocker/icon.png','rb') as icon:
     call('PATCH', f'/v2/project/{project}/icon?ext=png', data=icon.read(), headers={'Content-Type':'image/png'})
 print('Disclosures and icon updated',flush=True)
+call('PATCH', f'/v3/project/{project}', json={'environment':'client_only'})
+print('Project environment updated',flush=True)
 call('PATCH', f'/v2/project/{project}', json={'status':'processing','requested_status':'approved'})
 print('Submitted for review',flush=True)
