@@ -27,6 +27,13 @@ for version in versions:
         call('POST', '/v2/version', files={'data': (None,json.dumps(info),'application/json'), 'file': (os.path.basename(paths[0]),f,'application/java-archive')})
     print(f'{version}: uploaded', flush=True)
 
+# Set the explicit environment required for project review.
+current = call('GET', f'/v2/project/{project}/version')
+for version in current:
+    if version['version_number'].startswith('1.0.2+mc'):
+        call('PATCH', '/v3/version/' + version['id'], json={'environment':'client_only'})
+        print('Set client environment', version['version_number'], flush=True)
+
 # Archive the earlier, differently named builds only after every replacement exists.
 for version in existing:
     if version['version_number'].startswith('1.0.1+mc') and version['status'] != 'archived':
