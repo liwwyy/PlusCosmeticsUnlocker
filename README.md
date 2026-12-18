@@ -20,4 +20,5 @@ See [BUILDING.md](BUILDING.md) for build instructions. GitHub Actions builds eac
 This project is not affiliated with or endorsed by Polyfrost.
 
 ## Credits
-Based on the [original Cosmetics Unlocker project by Directives](https://github.com/DirectivesMods/CosmeticsUnlocker)
+
+Based on the [original Cosmetics Unlocker project by Directives](https://github.com/DirectivesMods/CosmeticsUnlocker). Licensed under the [MIT License](LICENSE).

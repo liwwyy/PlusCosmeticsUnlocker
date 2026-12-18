@@ -13,6 +13,7 @@
 	},
 	"icon": "assets/cosmeticsunlocker/icon.png",
 	"environment": "client",
+	"license": "MIT",
 	"entrypoints": {
 		"client": [
 			"cosmeticsunlocker.CosmeticsUnlocker"
