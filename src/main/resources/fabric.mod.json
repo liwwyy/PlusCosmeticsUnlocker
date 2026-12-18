@@ -2,14 +2,14 @@
 	"schemaVersion": 1,
 	"id": "cosmeticsunlocker",
 	"version": "${version}",
-	"name": "Cosmetics Unlocker",
+	"name": "PlusCosmeticUnlocker",
 	"description": "Unlocks every PolyPlus cosmetic and emote client-side.",
 	"authors": [
 		"Directives",
 		"liwwyy"
 	],
 	"contact": {
-		"sources": "https://github.com/liwwyy/CosmeticsUnlocker"
+		"sources": "https://github.com/liwwyy/PlusCosmeticsUnlocker"
 	},
 	"icon": "assets/cosmeticsunlocker/icon.png",
 	"environment": "client",

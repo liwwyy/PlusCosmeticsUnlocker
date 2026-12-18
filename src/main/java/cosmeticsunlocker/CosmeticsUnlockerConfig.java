@@ -9,6 +9,6 @@ public final class CosmeticsUnlockerConfig extends Config {
 	public static boolean enabled = true;
 
 	public CosmeticsUnlockerConfig() {
-		super("cosmeticsunlocker.json", "Cosmetics Unlocker", Category.VISUALS);
+		super("cosmeticsunlocker.json", "PlusCosmeticUnlocker", Category.VISUALS);
 	}
 }

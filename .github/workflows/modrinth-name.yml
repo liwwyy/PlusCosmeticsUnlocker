@@ -1,0 +1,18 @@
+name: Update Modrinth project name
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update project name and slug
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            -X PATCH https://api.modrinth.com/v2/project/Yidb4MxO \
+            -H "Authorization: $MODRINTH_TOKEN" \
+            -H 'User-Agent: liwwyy/PlusCosmeticsUnlocker (github.com/liwwyy/PlusCosmeticsUnlocker)' \
+            -H 'Content-Type: application/json' \
+            --data '{"title":"PlusCosmeticUnlocker","slug":"pluscosmeticunlocker","source_url":"https://github.com/liwwyy/PlusCosmeticsUnlocker","issues_url":"https://github.com/liwwyy/PlusCosmeticsUnlocker/issues"}'
