@@ -11,7 +11,7 @@ Unlocked cosmetics can be equipped in the wardrobe and persist between sessions.
 
 Download the jar matching your Minecraft version from [Releases](https://github.com/liwwyy/PlusCosmeticsUnlocker/releases), and install it alongside PolyPlus, OneConfig and the appropriate loader: Ornithe for 1.8.9, or Fabric for the modern versions. PolyPlus must be installed; no specific PolyPlus version is required by this mod. Compatibility patches may be needed when PolyPlus changes.
 
-Build targets: 1.8.9; 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11; 26.1, 26.1.1, 26.1.2, 26.2, 26.3, and 26.4. These targets have been compiled; in-game compatibility has not been verified for all versions. Java 25 is required by the current builds.
+Build targets: 1.8.9; 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11; 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, and 26.4.1. These targets have been compiled; in-game compatibility has not been verified for all versions. Java 25 is required by the current builds.
 
 ## Building and releases
 

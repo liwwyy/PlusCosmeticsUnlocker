@@ -45,7 +45,7 @@ repositories {
 	}
 }
 
-def baseTarget = project.minecraft_version in ['26.1.1', '26.1.2'] ? '26.1' : project.minecraft_version
+def baseTarget = project.minecraft_version in ['26.1.1', '26.1.2'] ? '26.1' : (project.minecraft_version == '26.4.1' ? '26.4' : project.minecraft_version)
 def polyplusTargets = [
     '1.8.9': 'd4Dw8VOl', '1.21.1': 'rYrpbMLE', '1.21.4': 'UK1HJ0J5',
     '1.21.5': 'inshkgRl', '1.21.8': 'QxmueR8o', '1.21.10': 'dxRDhNwc',
@@ -55,8 +55,8 @@ def polyplusTargets = [
 if (!polyplusTargets.containsKey(baseTarget)) {
     throw new GradleException("Unsupported Minecraft version: ${project.minecraft_version}")
 }
-def polyplusArtifact = polyplusTargets[baseTarget]
-def oneconfigVersion = baseTarget == '26.4' ? '1.11.2' : project.oneconfig_version
+def polyplusArtifact = project.minecraft_version == '26.4.1' ? 'SC9x0GpQ' : polyplusTargets[baseTarget]
+def oneconfigVersion = project.minecraft_version == '26.4.1' ? '1.12.1' : (baseTarget == '26.4' ? '1.11.2' : project.oneconfig_version)
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

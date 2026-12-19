@@ -12,42 +12,20 @@ def call(method, path, **kwargs):
         raise SystemExit(1)
     return response.json() if response.content else None
 
-versions = ['1.8.9','1.21.1','1.21.4','1.21.5','1.21.8','1.21.10','1.21.11','26.1','26.1.1','26.1.2','26.2','26.3','26.4']
+versions = ['26.4.1']
 existing = call('GET', f'/v2/project/{project}/version')
 for version in versions:
-    number = f'1.0.2+mc{version}'
-    if any(v['version_number'] == number for v in existing):
+    number = f'1.0.3+mc{version}'
+    match = next((v for v in existing if v['version_number'] == number), None)
+    if match:
+        call('PATCH', '/v3/version/' + match['id'], json={'environment':'client_only'})
         print(f'{version}: already uploaded', flush=True)
         continue
-    paths = glob.glob(f'jars/pluscosmeticunlocker-1.0.2+mc{version}.jar')
+    paths = glob.glob(f'jars/pluscosmeticunlocker-{number}.jar')
     if len(paths) != 1:
         raise SystemExit(f'Missing jar for {version}')
-    info = {'name': f'1.0.2 for Minecraft {version}', 'version_number': number, 'project_id': project, 'game_versions': [version], 'loaders': ['ornithe' if version == '1.8.9' else 'fabric'], 'version_type': 'release', 'featured': False, 'dependencies': [{'project_id':'Iw9mZi4a','dependency_type':'required'}, {'project_id':'AibBIVmj','dependency_type':'required'}], 'file_parts':['file'], 'primary_file':'file', 'status':'listed'}
+    info = {'name': f'1.0.3 for Minecraft {version}', 'version_number': number, 'project_id': project, 'game_versions': [version], 'loaders': ['fabric'], 'version_type': 'release', 'featured': False, 'dependencies': [{'project_id':'Iw9mZi4a','dependency_type':'required'}, {'project_id':'AibBIVmj','dependency_type':'required'}], 'file_parts':['file'], 'primary_file':'file', 'status':'listed'}
     with open(paths[0], 'rb') as f:
-        call('POST', '/v2/version', files={'data': (None,json.dumps(info),'application/json'), 'file': (os.path.basename(paths[0]),f,'application/java-archive')})
+        result = call('POST', '/v2/version', files={'data': (None,json.dumps(info),'application/json'), 'file': (os.path.basename(paths[0]),f,'application/java-archive')})
+    call('PATCH', '/v3/version/' + result['id'], json={'environment':'client_only'})
     print(f'{version}: uploaded', flush=True)
-
-# Set the explicit environment required for project review.
-current = call('GET', f'/v2/project/{project}/version')
-for version in current:
-    if version['version_number'].startswith('1.0.2+mc'):
-        call('PATCH', '/v3/version/' + version['id'], json={'environment':'client_only'})
-        print('Set client environment', version['version_number'], flush=True)
-
-# Archive the earlier, differently named builds only after every replacement exists.
-for version in existing:
-    if version['version_number'].startswith('1.0.1+mc') and version['status'] != 'archived':
-        call('PATCH', '/v2/version/' + version['id'], json={'status':'archived'})
-        print('Archived',version['version_number'],flush=True)
-
-call('PATCH', f'/v3/project/{project}/disclosures', json={'set':[
-    {'type':'ai_content','uses':['text'], 'note':'The project page was written with AI assistance; the port and build configuration also received AI assistance.'},
-    {'type':'derivative_work','sources':[{'label':'Cosmetics Unlocker by Directives','link':'https://github.com/DirectivesMods/CosmeticsUnlocker','note':'Port published with the original author’s permission.'}]}
-], 'remove':[]})
-with open('src/main/resources/assets/cosmeticsunlocker/icon.png','rb') as icon:
-    call('PATCH', f'/v2/project/{project}/icon?ext=png', data=icon.read(), headers={'Content-Type':'image/png'})
-print('Disclosures and icon updated',flush=True)
-call('PATCH', f'/v3/project/{project}', json={'environment':'client_only'})
-print('Project environment updated',flush=True)
-call('PATCH', f'/v2/project/{project}', json={'status':'processing','requested_status':'approved'})
-print('Submitted for review',flush=True)
