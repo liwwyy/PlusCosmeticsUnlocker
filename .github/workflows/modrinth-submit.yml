@@ -11,10 +11,10 @@ jobs:
       - name: Download GitHub release jars
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download v1.0.3 --repo "$GITHUB_REPOSITORY" --pattern '*.jar' --dir jars
+        run: gh release download v1.0.4 --repo "$GITHUB_REPOSITORY" --pattern '*.jar' --dir jars
       - name: Install API client
         run: python3 -m pip install --user requests
-      - name: Upload Minecraft 26.4.1 release
+      - name: Upload release versions
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
         run: python3 .github/scripts/modrinth-submit.py
