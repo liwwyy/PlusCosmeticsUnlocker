@@ -41,7 +41,7 @@ public final class Unlocker {
 	}
 
 	public static boolean unlocking() {
-		return active() && CosmeticCatalog.INSTANCE.isOwnershipListed();
+		return active() && CosmeticCatalog.INSTANCE.isCatalogListed();
 	}
 
 	public static Set<Integer> realOwnedCosmeticIds() {
@@ -100,7 +100,7 @@ public final class Unlocker {
 				applied = wanted;
 				changed = true;
 			} else {
-				changed = applied && unlocking() && dropBought();
+				changed = applied && CosmeticCatalog.INSTANCE.isOwnershipListed() && dropBought();
 			}
 		}
 		if (changed) CosmeticSync.INSTANCE.applyLocalActiveFromCatalog();
@@ -109,7 +109,7 @@ public final class Unlocker {
 	private static void restore() {
 		Map<BodySlot, Integer> slots = CosmeticCatalogAccessor.getLocalSlots();
 		Map<Integer, ?> dev = CosmeticCatalogAccessor.getLocalDefinitions();
-		Set<Integer> owned = unlocking() ? realOwnedCosmeticIds() : Set.of();
+		Set<Integer> owned = CosmeticCatalog.INSTANCE.isOwnershipListed() ? realOwnedCosmeticIds() : Set.of();
 		for (Map.Entry<BodySlot, Integer> entry : saved.entrySet()) {
 			Integer held = slots.get(entry.getKey());
 			if (held != null && dev.containsKey(held)) continue;
